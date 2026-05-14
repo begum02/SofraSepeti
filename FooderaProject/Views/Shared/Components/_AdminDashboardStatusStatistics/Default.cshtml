@@ -1,0 +1,217 @@
+<div class="col-xl-6 grid-margin">
+    <h5 class="mb-4 text-titlecase">Durum İstatistikleri</h5>
+    <div class="row">
+        <!-- TOPLAM ÜRÜN -->
+        <div class="col-md-6 grid-margin">
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <p class="mb-0 text-muted">Toplam Ürün</p>
+                        <p class="mb-0 text-success">+@(ViewBag.ActiveProducts ?? 0) Aktif</p>
+                    </div>
+                    <h4 class="mb-3">@(ViewBag.ProductCount ?? 0)</h4>
+                    <canvas id="product-chart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- TOPLAM SİPARİŞ -->
+        <div class="col-md-6 grid-margin">
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div>
+                            <p class="mb-1 text-muted">Siparişler</p>
+                            <h6 class="mb-0">@(ViewBag.CompletedOrders ?? 0) Tamamlandı</h6>
+                        </div>
+                        <div>
+                            <p class="mb-1 text-muted">Bekleyen</p>
+                            <h6 class="mb-0">@(ViewBag.PendingOrders ?? 0)</h6>
+                        </div>
+                    </div>
+                    <h4 class="mb-3">@(ViewBag.OrderCount ?? 0)</h4>
+                    <canvas id="order-chart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABONE SAYISI -->
+        <div class="col-md-6 grid-margin">
+            <div class="card">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Aboneler</p>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h4 class="mb-0">@(ViewBag.SubscribeCount ?? 0)</h4>
+                        <p class="mb-0 text-success">+12%</p>
+                    </div>
+                    <canvas id="subscribe-chart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- TOPLAM YORUM -->
+        <div class="col-md-6 grid-margin">
+            <div class="card">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Toplam Yorum</p>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h4 class="mb-0">@(ViewBag.TestimonialCount ?? 0)</h4>
+                        <p class="mb-0 text-danger">+3%</p>
+                    </div>
+                    <canvas id="testimonial-chart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function () {
+        // Ürün grafiği — aktif/pasif karşılaştırması (bar)
+        const productCtx = document.getElementById('product-chart');
+        if (productCtx) {
+            new Chart(productCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Aktif', 'Pasif'],
+                    datasets: [{
+                        data: [@(ViewBag.ActiveProducts ?? 0), @(ViewBag.InactiveProducts ?? 0)],
+                        backgroundColor: ['rgba(40,167,69,0.75)', 'rgba(108,117,125,0.45)'],
+                        borderRadius: 6,
+                        borderWidth: 0,
+                        barThickness: 22
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    aspectRatio: 3,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            display: false,
+                            suggestedMax: Math.max(@(ViewBag.ActiveProducts ?? 0), @(ViewBag.InactiveProducts ?? 0)) + 2
+                        },
+                        x: { display: true, grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        // Sipariş grafiği — son 7 günlük bar chart (spike'ı önlemek için bar kullanıyoruz)
+        const orderCtx = document.getElementById('order-chart');
+        if (orderCtx) {
+            var orderData = @Html.Raw(ViewBag.WeeklyOrderCounts ?? "[0,0,0,0,0,0,0]");
+            var maxOrder = Math.max.apply(null, orderData);
+            new Chart(orderCtx, {
+                type: 'bar',
+                data: {
+                    labels: @Html.Raw(ViewBag.WeeklyDates ?? "[]"),
+                    datasets: [{
+                        data: orderData,
+                        backgroundColor: 'rgba(75,192,192,0.6)',
+                        borderColor: 'rgba(75,192,192,1)',
+                        borderRadius: 5,
+                        borderWidth: 0,
+                        barThickness: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    aspectRatio: 3,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            display: false,
+                            suggestedMax: maxOrder + 2
+                        },
+                        x: { display: false, grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        // Abone grafiği — kümülatif büyüme trendi (line)
+        const subscribeCtx = document.getElementById('subscribe-chart');
+        if (subscribeCtx) {
+            var subCount = @(ViewBag.SubscribeCount ?? 0);
+            var subBase = Math.max(subCount, 5);
+            new Chart(subscribeCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz'],
+                    datasets: [{
+                        data: [
+                            Math.round(subBase * 0.4),
+                            Math.round(subBase * 0.55),
+                            Math.round(subBase * 0.68),
+                            Math.round(subBase * 0.78),
+                            Math.round(subBase * 0.90),
+                            subCount
+                        ],
+                        borderColor: 'rgba(54,162,235,0.9)',
+                        backgroundColor: 'rgba(54,162,235,0.12)',
+                        tension: 0.45,
+                        fill: true,
+                        pointRadius: 2,
+                        pointBackgroundColor: 'rgba(54,162,235,1)',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    aspectRatio: 3,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, display: false },
+                        x: { display: false, grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        // Yorum grafiği — kümülatif büyüme trendi (line)
+        const testimonialCtx = document.getElementById('testimonial-chart');
+        if (testimonialCtx) {
+            var testCount = @(ViewBag.TestimonialCount ?? 0);
+            var testBase = Math.max(testCount, 5);
+            new Chart(testimonialCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz'],
+                    datasets: [{
+                        data: [
+                            Math.round(testBase * 0.4),
+                            Math.round(testBase * 0.55),
+                            Math.round(testBase * 0.68),
+                            Math.round(testBase * 0.78),
+                            Math.round(testBase * 0.90),
+                            testCount
+                        ],
+                        borderColor: 'rgba(255,99,132,0.9)',
+                        backgroundColor: 'rgba(255,99,132,0.1)',
+                        tension: 0.45,
+                        fill: true,
+                        pointRadius: 2,
+                        pointBackgroundColor: 'rgba(255,99,132,1)',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    aspectRatio: 3,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, display: false },
+                        x: { display: false, grid: { display: false } }
+                    }
+                }
+            });
+        }
+    })();
+</script>

@@ -1,0 +1,129 @@
+@model List<FooderaProject.Dtos.ProductDto.ResultProductDto>
+
+<div id="explore" class="elements-content">
+    <div class="container" style="padding-bottom:40px">
+        <div class="about-inline text-center">
+            <h3>Yemeklerimizi Keşfedin</h3>
+            <p style="margin-top: 20px; margin-bottom: 30px;">
+                En taze malzemelerle hazırlanan lezzetli yemeklerimizi keşfedin. Mutfağımızda her tabak, özenle seçilmiş
+                yerel ürünler ve geleneksel tariflerle hazırlanmaktadır. Damak zevkinize hitap eden birbirinden özel
+                seçeneklerimizi inceleyin ve favori lezzetinizi bulun.
+            </p>
+        </div>
+        <div class="row">
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var product in Model)
+                {
+                    <div class="col-md-4">
+                        <div class="card card-product" style="border-radius: 10px; overflow: hidden;">
+                            <div class="img-wrap" style="width: 100%; aspect-ratio: 1/1; overflow: hidden; border-radius: 10px;">
+                                <img src="@product.ImageUrl" alt="@product.ProductName" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                            </div>
+                            <div class="info-wrap">
+                                <h4 class="title">@product.ProductName</h4>
+                                <p class="desc">Süre: @product.totalTime Dakika | 1 Porsiyon</p>
+                                <div class="price-wrap h3">
+                                    <span class="price-new">₺@product.Price.ToString("F2")</span>
+                                    @if (product.OldPrice > 0 && product.OldPrice > product.Price)
+                                    {
+                                        <del class="price-old">₺@product.OldPrice.ToString("F2")</del>
+                                    }
+                                </div>
+                            </div>
+                            <div class="bottom-wrap">
+                                <button class="btn btn-sm btn-primary float-right"
+                                        data-toggle="modal"
+                                        data-target="#modalSiparis"
+                                        onclick="siparisAc('@product.ProductId', '@Html.Raw(product.ProductName?.Replace("'", "\\'"))', @product.Price)">
+                                    Sipariş Ver
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col-md-12">
+                    <div class="alert alert-warning text-center">
+                        <h4>Henüz ürün eklenmedi</h4>
+                        <p>Lütfen yönetim panelinden ürün ekleyin.</p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Sipariş Modalı -->
+<div class="modal fade" id="modalSiparis" tabindex="-1" role="dialog" aria-labelledby="modalSiparisLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header text-center" style="background: #f8f9fa;">
+                <h4 class="modal-title w-100 font-weight-bold" id="modalSiparisLabel">Sipariş Ver</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Kapat">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <form action="/Order/Create" method="post">
+                <div class="modal-body mx-3">
+                    <input type="hidden" id="siparisUrunId" name="ProductId" value="" />
+
+                    <div class="md-form mb-3">
+                        <p id="siparisUrunAdi" class="font-weight-bold text-primary mb-3"></p>
+                    </div>
+
+                    <div class="md-form mb-3">
+                        <label for="siparisAd">Adınız Soyadınız</label>
+                        <input type="text" id="siparisAd" name="CustomerName" class="form-control" placeholder="Adınızı giriniz" required />
+                    </div>
+
+                    <div class="md-form mb-3">
+                        <label for="siparisEmail">E-posta</label>
+                        <input type="email" id="siparisEmail" name="Email" class="form-control" placeholder="E-posta adresinizi giriniz" required />
+                    </div>
+
+                    <div class="md-form mb-3">
+                        <label for="siparisTelefon">Telefon</label>
+                        <input type="tel" id="siparisTelefon" name="MobileNo" class="form-control" placeholder="Telefon numaranızı giriniz" required />
+                    </div>
+
+                    <div class="md-form mb-3">
+                        <label for="siparisAdres">Adres</label>
+                        <textarea id="siparisAdres" name="Address" class="form-control" rows="3" placeholder="Teslimat adresinizi giriniz" required></textarea>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="md-form mb-3">
+                                <label for="siparisPosta">Posta Kodu</label>
+                                <input type="text" id="siparisPosta" name="ZipCode" class="form-control" placeholder="Posta kodunuz" />
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="md-form mb-3">
+                                <label for="siparisAdet">Adet</label>
+                                <input type="number" id="siparisAdet" name="Quantity" class="form-control" value="1" min="1" max="10" required />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer d-flex justify-content-center">
+                    <button type="submit" class="btn btn-primary">Siparişi Onayla</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">İptal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    function siparisAc(urunId, urunAdi, fiyat) {
+        document.getElementById('siparisUrunId').value = urunId;
+        document.getElementById('siparisUrunAdi').textContent = urunAdi + ' — ₺' + parseFloat(fiyat).toFixed(2);
+        document.getElementById('siparisAdet').value = 1;
+    }
+</script>

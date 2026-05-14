@@ -1,0 +1,85 @@
+<div class="col-xl-6 grid-margin">
+    <div class="card">
+        <div class="card-header d-flex align-items-center justify-content-between">
+            <h6 class="card-title mb-0 text-uppercase font-weight-medium">Sipariş Özeti</h6>
+        </div>
+        <div class="card-body">
+            <div class="row mb-3">
+                <div class="col-4 text-center">
+                    <div class="mb-2 mx-auto d-flex align-items-center justify-content-center"
+                         style="width:48px;height:48px;border-radius:12px;background:rgba(255,193,7,0.12);">
+                        <i class="typcn typcn-time text-warning" style="font-size:22px;"></i>
+                    </div>
+                    <h5 class="mb-0">@(ViewBag.PendingOrders ?? 0)</h5>
+                    <small class="text-muted">Bekleyen</small>
+                </div>
+                <div class="col-4 text-center">
+                    <div class="mb-2 mx-auto d-flex align-items-center justify-content-center"
+                         style="width:48px;height:48px;border-radius:12px;background:rgba(40,167,69,0.12);">
+                        <i class="typcn typcn-tick text-success" style="font-size:22px;"></i>
+                    </div>
+                    <h5 class="mb-0">@(ViewBag.CompletedOrders ?? 0)</h5>
+                    <small class="text-muted">Tamamlanan</small>
+                </div>
+                <div class="col-4 text-center">
+                    <div class="mb-2 mx-auto d-flex align-items-center justify-content-center"
+                         style="width:48px;height:48px;border-radius:12px;background:rgba(220,53,69,0.12);">
+                        <i class="typcn typcn-times text-danger" style="font-size:22px;"></i>
+                    </div>
+                    <h5 class="mb-0">@(ViewBag.CanceledOrders ?? 0)</h5>
+                    <small class="text-muted">İptal</small>
+                </div>
+            </div>
+
+            <canvas id="order-status-chart"></canvas>
+
+            <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
+                <div>
+                    <small class="text-muted">Toplam Sipariş</small>
+                    <h6 class="mb-0">@(ViewBag.OrderCount ?? 0)</h6>
+                </div>
+                <a href="/Order/Index" class="btn btn-primary btn-sm">
+                    Tüm Siparişler <i class="typcn typcn-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function () {
+        const orderStatusCtx = document.getElementById('order-status-chart');
+        if (!orderStatusCtx) return;
+        new Chart(orderStatusCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Bekleyen', 'Tamamlanan', 'İptal'],
+                datasets: [{
+                    data: [
+                        @(ViewBag.PendingOrders ?? 0),
+                        @(ViewBag.CompletedOrders ?? 0),
+                        @(ViewBag.CanceledOrders ?? 0)
+                    ],
+                    backgroundColor: [
+                        'rgba(255, 193, 7, 0.85)',
+                        'rgba(40, 167, 69, 0.85)',
+                        'rgba(220, 53, 69, 0.85)'
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                aspectRatio: 3.5,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { padding: 12, usePointStyle: true }
+                    }
+                },
+                cutout: '68%'
+            }
+        });
+    })();
+</script>

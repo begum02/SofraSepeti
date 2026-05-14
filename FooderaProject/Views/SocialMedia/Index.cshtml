@@ -1,0 +1,9 @@
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Sosyal Medya";
+}
+
+<div class="row">
+    @await Component.InvokeAsync("_AdminSocialMediaListComponentPartial")
+    @await Component.InvokeAsync("_AdminSocialMediaFormComponentPartial")
+</div>

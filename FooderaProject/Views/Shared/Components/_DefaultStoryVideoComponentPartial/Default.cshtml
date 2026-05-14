@@ -1,0 +1,60 @@
+@model FooderaProject.Dtos.StoryVideoDto.ResultStoryVideoDto
+@using System.Text.RegularExpressions
+@{
+    string videoId = null;
+    if (!string.IsNullOrEmpty(Model?.VideoUrl))
+    {
+        var match = Regex.Match(Model.VideoUrl,
+            @"(?:youtube\.com/(?:embed/|watch\?v=)|youtu\.be/)([^?&""'>]+)");
+        if (match.Success) videoId = match.Groups[1].Value;
+    }
+    string thumbnailUrl = videoId != null
+        ? $"https://img.youtube.com/vi/{videoId}/hqdefault.jpg"
+        : null;
+}
+
+<div class="video-action">
+    <div class="row text-center">
+        <h1>@(Model?.Title ?? "Hikayemizi Keşfedin")</h1>
+        <p>@(Model?.Description ?? "")</p>
+        <br />
+
+        <div style="max-width: 720px; margin: 20px auto;">
+            <div style="position: relative; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 32px rgba(0,0,0,0.35);">
+
+                @if (thumbnailUrl != null)
+                {
+                    <img src="@thumbnailUrl"
+                         alt="@Model!.Title"
+                         style="width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover;" />
+                }
+                else
+                {
+                    <div style="width: 100%; aspect-ratio: 16/9; background: #1a1a2e;"></div>
+                }
+
+                <a href="@Model?.VideoUrl"
+                   class="swipebox-video"
+                   style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+                          width: 72px; height: 72px; background: rgba(255,255,255,0.92);
+                          border-radius: 50%; display: flex; align-items: center; justify-content: center;
+                          box-shadow: 0 4px 16px rgba(0,0,0,0.3); text-decoration: none; z-index: 2;
+                          transition: transform 0.2s, box-shadow 0.2s;"
+                   onmouseover="this.style.transform='translate(-50%,-50%) scale(1.12)'; this.style.boxShadow='0 8px 24px rgba(0,0,0,0.4)';"
+                   onmouseout="this.style.transform='translate(-50%,-50%) scale(1)'; this.style.boxShadow='0 4px 16px rgba(0,0,0,0.3)';">
+                    <i class="fa fa-play" style="color: #e74c3c; font-size: 28px; margin-left: 4px;"></i>
+                </a>
+
+                <div style="position: absolute; bottom: 0; left: 0; right: 0;
+                            background: linear-gradient(transparent, rgba(0,0,0,0.55));
+                            padding: 24px 20px 16px; text-align: left; z-index: 2;">
+                    <span style="color: #fff; font-size: 14px; font-weight: 600; letter-spacing: 0.5px;">
+                        <i class="fa fa-play-circle" style="margin-right: 6px;"></i> Hikayemizi İzle
+                    </span>
+                </div>
+
+            </div>
+        </div>
+        <br />
+    </div>
+</div>

@@ -1,0 +1,14 @@
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="row align-items-start">
+    @await Component.InvokeAsync("_AdminDashboardStatusStatistics")
+    @await Component.InvokeAsync("_AdminDashboardIncomeStatistics")
+</div>
+
+<div class="row align-items-start">
+    @await Component.InvokeAsync("_AdminDashboardOrderSummary")
+    @await Component.InvokeAsync("_AdminDashboardWeeklyOrderAndIncome")
+</div>

@@ -1,0 +1,103 @@
+@model FooderaProject.Dtos.ProductDto.CreateProductDto
+
+<div class="col-12 grid-margin stretch-card">
+    <div class="card">
+
+        <div class="card-header d-flex align-items-center justify-content-between">
+            <div>
+                <h4 class="card-title mb-1" id="productFormTitle">Yeni Ürün Ekle</h4>
+                <p class="card-description mb-0">Ürün bilgilerini girin</p>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <form id="productForm" asp-controller="Product" asp-action="Create" method="post" class="forms-sample">
+                <input type="hidden" id="ProductId" name="ProductId" value="" />
+
+                <div class="form-group">
+                    <label asp-for="ProductName">Ürün Adı</label>
+                    <input asp-for="ProductName" type="text" class="form-control" placeholder="Ürün adı giriniz">
+                    <span asp-validation-for="ProductName" class="text-danger"></span>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="Price">Fiyat (₺)</label>
+                            <input asp-for="Price" type="number" step="0.01" class="form-control" placeholder="99.99">
+                            <span asp-validation-for="Price" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="OldPrice">Eski Fiyat (₺)</label>
+                            <input asp-for="OldPrice" type="number" step="0.01" class="form-control" placeholder="120.00">
+                            <span asp-validation-for="OldPrice" class="text-danger"></span>
+                            <small class="form-text text-muted">İndirimli ürünler için</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="totalTime">Hazırlama Süresi (Dakika)</label>
+                    <input asp-for="totalTime" type="number" class="form-control" placeholder="30">
+                    <span asp-validation-for="totalTime" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="ImageUrl">Görsel URL</label>
+                    <input asp-for="ImageUrl" type="text" class="form-control" placeholder="https://example.com/image.jpg">
+                    <span asp-validation-for="ImageUrl" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Description">Açıklama</label>
+                    <textarea asp-for="Description" class="form-control" rows="4" placeholder="Ürün açıklaması"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+
+                <div class="d-flex" style="gap:8px;">
+                    <button type="submit" id="productSubmitBtn" class="btn btn-primary d-flex align-items-center" style="gap:5px;">
+                        <i class="typcn typcn-tick"></i> <span id="productSubmitText">Kaydet</span>
+                    </button>
+                    <button type="button" id="productCancelBtn" class="btn btn-light d-flex align-items-center" style="gap:5px; display:none !important;" onclick="resetProductForm()">
+                        <i class="typcn typcn-times"></i> İptal
+                    </button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function editProduct(id, productName, price, oldPrice, totalTime, imageUrl, description, isActive) {
+        document.getElementById('productFormTitle').innerText = 'Ürün Güncelle';
+        document.getElementById('productForm').action = '/Product/Update';
+
+        document.getElementById('ProductId').value = id;
+        document.getElementById('ProductName').value = productName;
+        document.getElementById('Price').value = price;
+        document.getElementById('OldPrice').value = oldPrice;
+        document.getElementById('totalTime').value = totalTime;
+        document.getElementById('ImageUrl').value = imageUrl;
+        document.getElementById('Description').value = description;
+
+        document.getElementById('productSubmitText').innerText = 'Güncelle';
+        document.getElementById('productSubmitBtn').className = 'btn btn-success d-flex align-items-center';
+        document.getElementById('productCancelBtn').style.display = 'inline-flex';
+
+        document.getElementById('productForm').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetProductForm() {
+        document.getElementById('productFormTitle').innerText = 'Yeni Ürün Ekle';
+        document.getElementById('productForm').action = '/Product/Create';
+        document.getElementById('productForm').reset();
+        document.getElementById('ProductId').value = '';
+
+        document.getElementById('productSubmitText').innerText = 'Kaydet';
+        document.getElementById('productSubmitBtn').className = 'btn btn-primary d-flex align-items-center';
+        document.getElementById('productCancelBtn').style.display = 'none';
+    }
+</script>

@@ -1,0 +1,57 @@
+﻿
+
+<div class="modal-content">
+    <div class="modal-header text-center">
+
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">×</span>
+        </button>
+        <div class="cf2-wrap">
+
+            <h2>Make Your Order Now!</h2>
+
+            <div class="clearfix space40"></div>
+            <form class="positioned" name="sentMessage" id="contactForm" action="php/contact.php" method="post">
+                <div class="row">
+
+                    <div class="col-md-6 col-sm-6">
+                        <input name="senderName" id="senderName" placeholder="Your Name" required="" type="text">
+                    </div>
+                    <div class="col-md-6 col-sm-6">
+                        <input name="senderEmail" id="senderEmail" placeholder="Email Address" required="" type="email">
+                    </div>
+                </div>
+
+                <input name="address" id="address" placeholder="Address" required="" type="text">
+
+                <input placeholder="Zip Code" required="" type="number">
+
+                <input placeholder="Mobile No." required="" type="number">
+
+
+                <select name="name" id="select" required="required">
+                    <option value=""> Rainbow Vegetable Sandwich - $10.50 </option>
+                    <option value="1"> Vegetarian Burger - $9.20 </option>
+                    <option value="2"> Raspberry Stuffed French Toast - $12.50 </option>
+
+                </select>
+
+
+
+                <button type="submit" class="btn btn-primary btn-ico">Send Message<i class="fa fa-paper-plane-o"></i></button>
+            </form>
+            <div id="sendingMessage" class="statusMessage">
+                <p><i class="fa fa-spin fa-cog"></i> Sending your message. Please wait...</p>
+            </div>
+            <div id="successMessage" class="successmessage">
+                <p><span class="success-ico"></span> Thanks for sending your message! We'll get back to you shortly.</p>
+            </div>
+            <div id="failureMessage" class="errormessage">
+                <p><span class="error-ico"></span> There was a problem sending your message. Please try again.</p>
+            </div>
+            <div id="incompleteMessage" class="statusMessage">
+                <p><i class="fa fa-warning"></i> Please complete all the fields in the form before sending.</p>
+            </div>
+        </div>
+    </div>
+</div>

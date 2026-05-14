@@ -1,0 +1,63 @@
+<section class="text-center">
+    <div class="cta-wrap subscribe-elt2 ">
+        <div class="container">
+            <div class="col-md-12">
+                <h1>Acele edin! Bültenimize abone olun <br> ve <span>%25 indirim</span> kazanın</h1>
+                <p>Bu ay için sınırlı süreli teklif. Kredi kartı gerekmez.</p>
+
+                <form class="intro-newsletter" id="subscribeForm">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <input class="e-mail" placeholder="E-posta adresinizi girin" name="Email" id="eaddress" type="email" required>
+                        </div>
+                        <div class="col-md-4">
+                            <button class="btn btn-primary btn-block" type="submit" id="subscribeBtn">Abone Ol</button>
+                        </div>
+                    </div>
+                    <div id="subscribeMessage" class="mt-3" style="display:none;"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    document.getElementById('subscribeForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        var btn = document.getElementById('subscribeBtn');
+        var messageDiv = document.getElementById('subscribeMessage');
+        var email = document.getElementById('eaddress').value.trim();
+
+        btn.disabled = true;
+        btn.textContent = 'Gönderiliyor...';
+        messageDiv.style.display = 'none';
+
+        fetch('/Subscribe/SubscribePost', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: 'Email=' + encodeURIComponent(email)
+        })
+        .then(function (response) {
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            return response.json();
+        })
+        .then(function (data) {
+            messageDiv.style.display = 'block';
+            if (data.success) {
+                messageDiv.innerHTML = '<span style="color:#28a745; font-weight:600;">&#10003; ' + data.message + '</span>';
+                document.getElementById('eaddress').value = '';
+            } else {
+                messageDiv.innerHTML = '<span style="color:#dc3545; font-weight:600;">&#10007; ' + data.message + '</span>';
+            }
+        })
+        .catch(function (err) {
+            messageDiv.style.display = 'block';
+            messageDiv.innerHTML = '<span style="color:#dc3545; font-weight:600;">&#10007; Bir hata oluştu: ' + err.message + '</span>';
+        })
+        .finally(function () {
+            btn.disabled = false;
+            btn.textContent = 'Abone Ol';
+        });
+    });
+</script>

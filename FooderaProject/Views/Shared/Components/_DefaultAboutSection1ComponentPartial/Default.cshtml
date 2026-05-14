@@ -1,0 +1,31 @@
+﻿@model FooderaProject.Dtos.AboutSection1Dto.ResultAboutSection1Dto
+
+<div class="intro-about2">
+    <div class="container-fluid about-container">
+        <div class="row about-section-row">
+
+            <div class="col-md-7">
+                <div class="about-image-box">
+                    <img src="@(Model?.ImageUrl ?? "images/features/1.png")"
+                         alt="@(Model?.Title ?? "About")"
+                         class="about-img">
+                </div>
+            </div>
+
+            <div class="col-md-5">
+                <div class="about-content">
+                    <h3>@(Model?.Title ?? "Türkiye’nin Yeni Nesil Sipariş Deneyimi")</h3>
+
+                    <p>
+                        @(Model?.Description ?? "SofraSepeti, kullanıcılarına hızlı teslimat, güvenilir restoranlar ve kolay sipariş deneyimi sunan modern bir yemek platformudur.")
+                    </p>
+
+                    <a href="#explore" class="btn btn-lg btn-primary page-scroll">
+                        Daha Fazla <i class="icon-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

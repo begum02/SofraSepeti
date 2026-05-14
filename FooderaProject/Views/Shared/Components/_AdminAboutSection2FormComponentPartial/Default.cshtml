@@ -1,0 +1,95 @@
+@model FooderaProject.Dtos.AboutSection2Dto.CreateAboutSection2Dto
+
+<div class="col-12 grid-margin stretch-card">
+    <div class="card">
+
+        <div class="card-header d-flex align-items-center justify-content-between">
+            <div>
+                <h4 class="card-title mb-1" id="section2FormTitle">Hakkımızda – Bölüm 2 Ekle</h4>
+                <p class="card-description mb-0">Ana sayfa hakkımızda bölümü için bilgileri girin</p>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <form id="aboutSection2Form" asp-controller="AboutSection2" asp-action="Create" method="post" class="forms-sample">
+                @Html.AntiForgeryToken()
+                <input type="hidden" id="AboutSection2Id" name="AboutSection2Id" value="" />
+                <input type="hidden" id="AboutItem2Id_0" name="AboutItems2[0].AboutItem2Id" value="" />
+                <input type="hidden" id="AboutItem2Id_1" name="AboutItems2[1].AboutItem2Id" value="" />
+                <input type="hidden" id="AboutItem2Id_2" name="AboutItems2[2].AboutItem2Id" value="" />
+
+                <div class="form-group">
+                    <label for="Section2Title">Başlık</label>
+                    <input type="text" id="Section2Title" name="Title" class="form-control" placeholder="Başlık giriniz" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="Section2Description">Açıklama</label>
+                    <textarea id="Section2Description" name="Description" class="form-control" rows="4" placeholder="Açıklama giriniz" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="Section2ImageUrl">Görsel URL</label>
+                    <input type="text" id="Section2ImageUrl" name="ImageUrl" class="form-control" placeholder="https://example.com/image.jpg" />
+                    <small class="form-text text-muted">Görsel bağlantı adresini girin</small>
+                </div>
+
+                <div class="form-group">
+                    <label>Özellikler</label>
+                    <input type="text" id="AboutItem2Title_0" name="AboutItems2[0].Title" class="form-control mb-2" placeholder="Özellik 1" required />
+                    <input type="text" id="AboutItem2Title_1" name="AboutItems2[1].Title" class="form-control mb-2" placeholder="Özellik 2" required />
+                    <input type="text" id="AboutItem2Title_2" name="AboutItems2[2].Title" class="form-control mb-2" placeholder="Özellik 3" required />
+                </div>
+
+                <div class="d-flex" style="gap:8px;">
+                    <button type="submit" id="section2SubmitBtn" class="btn btn-primary d-flex align-items-center" style="gap:5px;">
+                        <i class="typcn typcn-tick"></i> <span id="section2SubmitText">Kaydet</span>
+                    </button>
+                    <button type="button" id="section2CancelBtn" class="btn btn-light d-flex align-items-center" style="gap:5px; display:none !important;" onclick="resetSection2Form()">
+                        <i class="typcn typcn-times"></i> İptal
+                    </button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function editAboutSection2(id, title, description, imageUrl, itemId0, itemTitle0, itemId1, itemTitle1, itemId2, itemTitle2) {
+        document.getElementById('section2FormTitle').innerText = 'Hakkımızda – Bölüm 2 Güncelle';
+        document.getElementById('aboutSection2Form').action = '/AboutSection2/Update';
+
+        document.getElementById('AboutSection2Id').value = id;
+        document.getElementById('Section2Title').value = title;
+        document.getElementById('Section2Description').value = description;
+        document.getElementById('Section2ImageUrl').value = imageUrl;
+
+        document.getElementById('AboutItem2Id_0').value = itemId0;
+        document.getElementById('AboutItem2Title_0').value = itemTitle0;
+        document.getElementById('AboutItem2Id_1').value = itemId1;
+        document.getElementById('AboutItem2Title_1').value = itemTitle1;
+        document.getElementById('AboutItem2Id_2').value = itemId2;
+        document.getElementById('AboutItem2Title_2').value = itemTitle2;
+
+        document.getElementById('section2SubmitText').innerText = 'Güncelle';
+        document.getElementById('section2SubmitBtn').className = 'btn btn-success d-flex align-items-center';
+        document.getElementById('section2CancelBtn').style.display = 'inline-flex';
+
+        document.getElementById('aboutSection2Form').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetSection2Form() {
+        document.getElementById('section2FormTitle').innerText = 'Hakkımızda – Bölüm 2 Ekle';
+        document.getElementById('aboutSection2Form').action = '/AboutSection2/Create';
+        document.getElementById('aboutSection2Form').reset();
+        document.getElementById('AboutSection2Id').value = '';
+        document.getElementById('AboutItem2Id_0').value = '';
+        document.getElementById('AboutItem2Id_1').value = '';
+        document.getElementById('AboutItem2Id_2').value = '';
+
+        document.getElementById('section2SubmitText').innerText = 'Kaydet';
+        document.getElementById('section2SubmitBtn').className = 'btn btn-primary d-flex align-items-center';
+        document.getElementById('section2CancelBtn').style.display = 'none';
+    }
+</script>

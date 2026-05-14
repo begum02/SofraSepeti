@@ -1,0 +1,213 @@
+@model List<FooderaProject.Dtos.OrderDto.ResultOrderDto>
+
+<div class="col-12 grid-margin stretch-card">
+    <div class="card">
+
+        <div class="card-header d-flex align-items-center justify-content-between">
+            <div>
+                <h4 class="card-title mb-1">Sipariş Listesi</h4>
+                <p class="card-description mb-0">Gelen siparişler</p>
+            </div>
+            @if (Model == null || !Model.Any())
+            {
+                <span class="badge badge-secondary">Kayıt Yok</span>
+            }
+            else
+            {
+                <a asp-controller="Order" asp-action="RecalculateAllPrices"
+                   class="btn btn-outline-info btn-sm d-flex align-items-center" style="gap:5px;"
+                   title="Fiyatı 0 olan siparişlerin fiyatlarını ürün fiyatından yeniden hesaplar">
+                    <i class="typcn typcn-refresh"></i> Fiyatları Yenile
+                </a>
+            }
+        </div>
+
+        <div class="card-body">
+            @if (Model != null && Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Müşteri</th>
+                                <th>E-posta</th>
+                                <th>Telefon</th>
+                                <th>Adres</th>
+                                <th>Adet</th>
+                                <th>Birim Fiyat</th>
+                                <th>Toplam</th>
+                                <th>Tarih</th>
+                                <th>Durum</th>
+                                <th>İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.OrderByDescending(x => x.OrderDate))
+                            {
+                                <tr>
+                                    <td class="align-middle">
+                                        <span class="font-weight-bold text-primary">@item.CustomerName</span>
+                                    </td>
+                                    <td class="align-middle">
+                                        <small class="text-muted">@item.Email</small>
+                                    </td>
+                                    <td class="align-middle">@item.MobileNo</td>
+                                    <td class="align-middle">
+                                        <small class="text-muted">
+                                            @if (!string.IsNullOrEmpty(item.Address) && item.Address.Length > 35)
+                                            {
+                                                @item.Address.Substring(0, 35)<text>…</text>
+                                            }
+                                            else
+                                            {
+                                                @item.Address
+                                            }
+                                        </small>
+                                    </td>
+                                    <td class="align-middle">@item.Quantity</td>
+                                    <td class="align-middle">
+                                        @if (item.UnitPrice > 0)
+                                        {
+                                            <span class="text-muted">₺@item.UnitPrice.ToString("F2")</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge badge-warning">?</span>
+                                        }
+                                    </td>
+                                    <td class="align-middle">
+                                        @if (item.TotalPrice > 0)
+                                        {
+                                            <strong class="text-success">₺@item.TotalPrice.ToString("F2")</strong>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge badge-warning">?</span>
+                                        }
+                                    </td>
+                                    <td class="align-middle">
+                                        <small class="text-muted">@item.OrderDate.ToString("dd.MM.yyyy HH:mm")</small>
+                                    </td>
+                                    <td class="align-middle">
+                                        @if (item.Status == "Pending")
+                                        {
+                                            <span class="badge badge-warning">Bekliyor</span>
+                                        }
+                                        else if (item.Status == "Approved")
+                                        {
+                                            <span class="badge badge-success">Onaylandı</span>
+                                        }
+                                        else if (item.Status == "Cancelled")
+                                        {
+                                            <span class="badge badge-danger">İptal</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge badge-info">@item.Status</span>
+                                        }
+                                    </td>
+                                    <td class="align-middle">
+                                        <div class="d-flex" style="gap:6px;">
+                                            <button type="button"
+                                                    class="btn btn-warning btn-sm d-flex align-items-center" style="gap:5px;"
+                                                    onclick="siparisGuncelle('@item.OrderId', '@item.CustomerName', '@item.Email', '@item.MobileNo', '@Html.Raw(item.Address?.Replace("'", "\\'"))', '@item.ZipCode', '@item.ProductId', '@item.Status')">
+                                                <i class="typcn typcn-edit"></i> Düzenle
+                                            </button>
+                                            <a asp-controller="Order" asp-action="Delete" asp-route-id="@item.OrderId"
+                                               onclick="return confirm('Bu siparişi silmek istediğinizden emin misiniz?')"
+                                               class="btn btn-danger btn-sm d-flex align-items-center" style="gap:5px;">
+                                                <i class="typcn typcn-delete"></i> Sil
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <hr class="mt-4 mb-3" />
+
+                <div class="d-flex align-items-center justify-content-between flex-wrap" style="gap:10px;">
+                    <small class="text-muted">
+                        <i class="typcn typcn-info-outline mr-1"></i>
+                        @Model.Count sipariş listeleniyor
+                    </small>
+                    <div class="d-flex" style="gap:6px;">
+                        <span class="badge badge-warning">Bekliyor: @Model.Count(x => x.Status == "Pending")</span>
+                        <span class="badge badge-success">Onaylandı: @Model.Count(x => x.Status == "Approved")</span>
+                        <span class="badge badge-danger">İptal: @Model.Count(x => x.Status == "Cancelled")</span>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5">
+                    <i class="typcn typcn-document-add text-muted" style="font-size:56px; display:block; margin-bottom:16px;"></i>
+                    <h5 class="font-weight-semibold text-dark mb-2">Henüz sipariş bulunmuyor</h5>
+                    <p class="text-muted mb-0" style="font-size:13px;">
+                        Müşterilerden gelen siparişler burada listelenecektir.
+                    </p>
+                </div>
+            }
+        </div>
+
+    </div>
+</div>
+
+<!-- Sipariş Güncelleme Modalı -->
+<div class="modal fade" id="modalSiparisGuncelle" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Sipariş Güncelle</h5>
+                <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+            </div>
+            <form action="/Order/Update" method="post">
+                <div class="modal-body">
+                    <input type="hidden" id="gOrderId"      name="OrderId"      value="" />
+                    <input type="hidden" id="gCustomerName" name="CustomerName" value="" />
+                    <input type="hidden" id="gEmail"        name="Email"        value="" />
+                    <input type="hidden" id="gMobileNo"     name="MobileNo"     value="" />
+                    <input type="hidden" id="gAddress"      name="Address"      value="" />
+                    <input type="hidden" id="gZipCode"      name="ZipCode"      value="" />
+                    <input type="hidden" id="gProductId"    name="ProductId"    value="" />
+
+                    <div class="form-group">
+                        <label>Müşteri</label>
+                        <p id="gMusteriAdi" class="font-weight-bold text-primary mb-0"></p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gStatus">Sipariş Durumu</label>
+                        <select id="gStatus" name="Status" class="form-control">
+                            <option value="Pending">Bekliyor</option>
+                            <option value="Approved">Onaylandı</option>
+                            <option value="Cancelled">İptal</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success">Kaydet</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Vazgeç</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    function siparisGuncelle(orderId, customerName, email, mobileNo, address, zipCode, productId, status) {
+        document.getElementById('gOrderId').value      = orderId;
+        document.getElementById('gCustomerName').value = customerName;
+        document.getElementById('gEmail').value        = email;
+        document.getElementById('gMobileNo').value     = mobileNo;
+        document.getElementById('gAddress').value      = address;
+        document.getElementById('gZipCode').value      = zipCode;
+        document.getElementById('gProductId').value    = productId;
+        document.getElementById('gMusteriAdi').textContent = customerName;
+        document.getElementById('gStatus').value       = status;
+
+        $('#modalSiparisGuncelle').modal('show');
+    }
+</script>

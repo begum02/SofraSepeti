@@ -1,0 +1,59 @@
+<div class="col-xl-6 grid-margin">
+    <div class="card">
+        <div class="card-header d-flex align-items-center justify-content-between">
+            <div>
+                <h6 class="card-title mb-0 text-uppercase font-weight-medium">Gelir İstatistikleri</h6>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start flex-wrap mb-3">
+                <div>
+                    <p class="text-muted mb-1" style="font-size:12px;">Aylık Gelir</p>
+                    <h5 class="mb-0">@(ViewBag.MonthlyRevenue?.ToString("N2") ?? "0.00") ₺</h5>
+                </div>
+                <div>
+                    <p class="text-muted mb-1" style="font-size:12px;">Haftalık Gelir</p>
+                    <h5 class="mb-0">@(ViewBag.WeeklyRevenue?.ToString("N2") ?? "0.00") ₺</h5>
+                </div>
+                <div>
+                    <p class="text-muted mb-1" style="font-size:12px;">Toplam Gelir</p>
+                    <h5 class="mb-0 text-success">@(ViewBag.TotalRevenue?.ToString("N2") ?? "0.00") ₺</h5>
+                </div>
+            </div>
+            <canvas id="income-chart"></canvas>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function () {
+        const incomeCtx = document.getElementById('income-chart');
+        if (!incomeCtx) return;
+        new Chart(incomeCtx, {
+            type: 'line',
+            data: {
+                labels: @Html.Raw(ViewBag.MonthlyLabels ?? "[]"),
+                datasets: [{
+                    label: 'Aylık Gelir',
+                    data: @Html.Raw(ViewBag.MonthlyIncomeData ?? "[]"),
+                    borderColor: 'rgb(75, 192, 192)',
+                    backgroundColor: 'rgba(75, 192, 192, 0.15)',
+                    tension: 0.4,
+                    fill: true,
+                    pointRadius: 3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                aspectRatio: 2.8,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+    })();
+</script>

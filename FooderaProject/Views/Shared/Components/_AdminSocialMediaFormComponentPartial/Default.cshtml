@@ -1,0 +1,77 @@
+@model FooderaProject.Dtos.SocialMediaDto.CreateSocialMediaDto
+
+<div class="col-12 grid-margin stretch-card">
+    <div class="card">
+
+        <div class="card-header d-flex align-items-center justify-content-between">
+            <div>
+                <h4 class="card-title mb-1" id="socialFormTitle">Yeni Sosyal Medya Ekle</h4>
+                <p class="card-description mb-0">Sosyal medya bilgilerini girin</p>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <form id="socialMediaForm" asp-controller="SocialMedia" asp-action="Create" method="post" class="forms-sample">
+                <input type="hidden" id="SocialMediaId" name="SocialMediaId" value="" />
+
+                <div class="form-group">
+                    <label asp-for="Platform">Platform</label>
+                    <input asp-for="Platform" type="text" class="form-control" placeholder="Örn: Facebook, Instagram, Twitter">
+                    <span asp-validation-for="Platform" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Icon">İkon Sınıfı</label>
+                    <input asp-for="Icon" type="text" class="form-control" placeholder="Örn: mdi mdi-facebook">
+                    <span asp-validation-for="Icon" class="text-danger"></span>
+                    <small class="form-text text-muted">MDI veya FontAwesome ikon sınıfı</small>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Url">Profil URL</label>
+                    <input asp-for="Url" type="text" class="form-control" placeholder="https://facebook.com/sayfaniz">
+                    <span asp-validation-for="Url" class="text-danger"></span>
+                </div>
+
+                <div class="d-flex" style="gap:8px;">
+                    <button type="submit" id="socialSubmitBtn" class="btn btn-primary d-flex align-items-center" style="gap:5px;">
+                        <i class="typcn typcn-tick"></i> <span id="socialSubmitText">Kaydet</span>
+                    </button>
+                    <button type="button" id="socialCancelBtn" class="btn btn-light d-flex align-items-center" style="gap:5px; display:none !important;" onclick="resetSocialForm()">
+                        <i class="typcn typcn-times"></i> İptal
+                    </button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function editSocialMedia(id, platform, icon, url) {
+        document.getElementById('socialFormTitle').innerText = 'Sosyal Medya Güncelle';
+        document.getElementById('socialMediaForm').action = '/SocialMedia/Update';
+
+        document.getElementById('SocialMediaId').value = id;
+        document.getElementById('Platform').value = platform;
+        document.getElementById('Icon').value = icon;
+        document.getElementById('Url').value = url;
+
+        document.getElementById('socialSubmitText').innerText = 'Güncelle';
+        document.getElementById('socialSubmitBtn').className = 'btn btn-success d-flex align-items-center';
+        document.getElementById('socialCancelBtn').style.display = 'inline-flex';
+
+        document.getElementById('socialMediaForm').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetSocialForm() {
+        document.getElementById('socialFormTitle').innerText = 'Yeni Sosyal Medya Ekle';
+        document.getElementById('socialMediaForm').action = '/SocialMedia/Create';
+        document.getElementById('socialMediaForm').reset();
+        document.getElementById('SocialMediaId').value = '';
+
+        document.getElementById('socialSubmitText').innerText = 'Kaydet';
+        document.getElementById('socialSubmitBtn').className = 'btn btn-primary d-flex align-items-center';
+        document.getElementById('socialCancelBtn').style.display = 'none';
+    }
+</script>

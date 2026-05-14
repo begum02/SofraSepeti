@@ -1,0 +1,61 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - SofraSepeti</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="~/foodera/template/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/foodera/template/css/style.css" />
+    <link rel="stylesheet" href="~/foodera/template/js/vendors/slick/slick.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="~/foodera/template/js/vendors/swipebox/css/swipebox.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+
+
+</head>
+
+<body id="home">
+
+    <div class="body">
+
+        <!-- NAVBAR -->
+        @await Component.InvokeAsync("_DefaultNavbarComponentPartial")
+
+        <!-- SAYFA -->
+        @RenderBody()
+
+      
+
+    </div>
+
+    <!-- JS -->
+    <script src="~/foodera/template/js/jquery.js"></script>
+    <script src="~/foodera/template/js/bootstrap.min.js"></script>
+    <script src="~/foodera/template/js/vendors/slick/slick.min.js"></script>
+    <script src="~/foodera/template/js/vendors/swipebox/js/jquery.swipebox.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('.quote2').slick({
+                dots: true,
+                infinite: true,
+                speed: 500,
+                slidesToShow: 1,
+                slidesToScroll: 1,
+                autoplay: true,
+                autoplaySpeed: 3000,
+                arrows: false
+            });
+
+            $('.swipebox-video').swipebox();
+        });
+    </script>
+
+
+
+</body>
+</html>

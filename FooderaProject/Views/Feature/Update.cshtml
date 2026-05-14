@@ -1,0 +1,61 @@
+@model FooderaProject.Dtos.FeatureDto.UpdateFeatureDto
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Özellik Düzenle";
+}
+
+<div class="row">
+    <div class="col-12 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Özellik Düzenle</h4>
+                <p class="card-description">Karşılama alanı bilgilerini güncelleyin</p>
+                <form asp-controller="Feature" asp-action="Update" method="post" class="forms-sample">
+                    <input asp-for="FeatureId" type="hidden" />
+
+                    <div class="form-group">
+                        <label asp-for="Title">Başlık</label>
+                        <input asp-for="Title" type="text" class="form-control" placeholder="Örn: Hızlı Teslimat">
+                        <span asp-validation-for="Title" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="ImageUrl">Görsel URL</label>
+                        <input asp-for="ImageUrl" type="text" class="form-control" placeholder="https://example.com/image.png"
+                               id="featureImageUrlInput" oninput="updateFeaturePreview(this.value)">
+                        <small class="form-text text-muted">
+                            <i class="typcn typcn-info-outline"></i>
+                            Önerilen boyut: <strong>1920 × 1080 piksel</strong> (16:9 oranı)
+                        </small>
+                        <span asp-validation-for="ImageUrl" class="text-danger"></span>
+                        <div id="featureImagePreview" class="mt-2">
+                            <img id="featurePreviewImg" src="@Model.ImageUrl" alt="Önizleme"
+                                 style="width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:4px; border:1px solid #dee2e6;" />
+                        </div>
+                    </div>
+
+                    <script>
+                        function updateFeaturePreview(url) {
+                            var img = document.getElementById('featurePreviewImg');
+                            img.src = url && url.trim() !== '' ? url : '';
+                        }
+                    </script>
+
+                    <div class="form-group">
+                        <label asp-for="Description">Açıklama</label>
+                        <textarea asp-for="Description" class="form-control" rows="4" placeholder="Özellik açıklaması"></textarea>
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary me-2">
+                        <i class="typcn typcn-tick"></i> Güncelle
+                    </button>
+                    <a asp-controller="Feature" asp-action="Index" class="btn btn-light">
+                        <i class="typcn typcn-arrow-left"></i> Geri Dön
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,74 @@
+@model FooderaProject.Dtos.AboutSection1Dto.CreateAboutSection1Dto
+
+<div class="col-12 grid-margin stretch-card">
+    <div class="card">
+
+        <div class="card-header d-flex align-items-center justify-content-between">
+            <div>
+                <h4 class="card-title mb-1" id="form-title">Hakkımızda – Bölüm 1 Ekle</h4>
+                <p class="card-description mb-0">Ana sayfa hakkımızda bölümü için bilgileri girin</p>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <form id="aboutSection1Form" asp-controller="AboutSection1" method="post" class="forms-sample">
+                <input type="hidden" id="AboutSection1Id" name="AboutSection1Id" value="" />
+
+                <div class="form-group">
+                    <label for="Title">Başlık</label>
+                    <input type="text" id="Title" name="Title" class="form-control" placeholder="Başlık giriniz">
+                </div>
+
+                <div class="form-group">
+                    <label for="Description">Açıklama</label>
+                    <textarea id="Description" name="Description" class="form-control" rows="4" placeholder="Açıklama giriniz"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="ImageUrl">Görsel URL</label>
+                    <input type="text" id="ImageUrl" name="ImageUrl" class="form-control" placeholder="https://example.com/image.jpg">
+                    <small class="form-text text-muted">Görsel bağlantı adresini girin</small>
+                </div>
+
+                <div class="d-flex" style="gap:8px;">
+                    <button type="submit" id="submitBtn" class="btn btn-primary d-flex align-items-center" style="gap:5px;">
+                        <i class="typcn typcn-tick"></i> <span id="submitText">Kaydet</span>
+                    </button>
+                    <button type="button" id="cancelBtn" class="btn btn-light d-flex align-items-center" style="gap:5px; display:none !important;" onclick="resetForm()">
+                        <i class="typcn typcn-times"></i> İptal
+                    </button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function editAboutSection1(id, title, description, imageUrl) {
+        document.getElementById('form-title').innerText = 'Hakkımızda – Bölüm 1 Güncelle';
+        document.getElementById('aboutSection1Form').action = '/AboutSection1/Update';
+
+        document.getElementById('AboutSection1Id').value = id;
+        document.getElementById('Title').value = title;
+        document.getElementById('Description').value = description;
+        document.getElementById('ImageUrl').value = imageUrl;
+
+        document.getElementById('submitText').innerText = 'Güncelle';
+        document.getElementById('submitBtn').className = 'btn btn-success d-flex align-items-center';
+        document.getElementById('cancelBtn').style.display = 'inline-flex';
+
+        document.getElementById('aboutSection1Form').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetForm() {
+        document.getElementById('form-title').innerText = 'Hakkımızda – Bölüm 1 Ekle';
+        document.getElementById('aboutSection1Form').action = '/AboutSection1/Create';
+        document.getElementById('aboutSection1Form').reset();
+        document.getElementById('AboutSection1Id').value = '';
+
+        document.getElementById('submitText').innerText = 'Kaydet';
+        document.getElementById('submitBtn').className = 'btn btn-primary d-flex align-items-center';
+        document.getElementById('cancelBtn').style.display = 'none';
+    }
+</script>

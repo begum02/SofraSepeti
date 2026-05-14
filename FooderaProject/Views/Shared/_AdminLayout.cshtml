@@ -1,0 +1,225 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>SofraSepeti Admin Paneli</title>
+    <!-- base:css -->
+    <link rel="stylesheet" href="/admintemplate/vendors/typicons/typicons.css">
+    <link rel="stylesheet" href="/admintemplate/vendors/css/vendor.bundle.base.css">
+
+    <!-- endinject -->
+    <!-- plugin css for this page -->
+    <!-- End plugin css for this page -->
+    <!-- inject:css -->
+    <link rel="stylesheet" href="/admintemplate/css/vertical-layout-light/style.css">
+    <!-- endinject -->
+    <link rel="shortcut icon" href="/admintemplate/images/favicon.png" />
+    <!-- Chart.js v3 - head'de yükleniyor ki komponent scriptleri kullanabilsin -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+</head>
+<body>
+
+    <div class="container-scroller">
+        <!-- partial:partials/_navbar.html -->
+        <nav class="navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+            <div class="navbar-brand-wrapper d-flex justify-content-center">
+                <div class="navbar-brand-inner-wrapper d-flex justify-content-between align-items-center w-100">
+                    <a class="navbar-brand brand-logo" href="/Admin/Index"><img src="/admintemplate/images/logo.svg" alt="logo" /></a>
+                    <a class="navbar-brand brand-logo-mini" href="/Admin/Index"><img src="/admintemplate/images/logo-mini.svg" alt="logo" /></a>
+                    <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
+                        <span class="typcn typcn-th-menu"></span>
+                    </button>
+                </div>
+            </div>
+            <div class="navbar-menu-wrapper d-flex align-items-center justify-content-end">
+                <ul class="navbar-nav mr-lg-2">
+                    <li class="nav-item nav-profile dropdown">
+                        <a class="nav-link" href="#" data-toggle="dropdown" id="profileDropdown">
+                            <span class="nav-profile-name">SofraSepeti Admin</span>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-right navbar-dropdown" aria-labelledby="profileDropdown">
+                            <a class="dropdown-item">
+                                <i class="typcn typcn-cog-outline text-primary"></i>
+                                Ayarlar
+                            </a>
+                            <a class="dropdown-item">
+                                <i class="typcn typcn-eject text-primary"></i>
+                                Çıkış Yap
+                            </a>
+                        </div>
+                    </li>
+                    <li class="nav-item nav-user-status dropdown">
+                        <p class="mb-0">SofraSepeti Yönetim Paneli</p>
+                    </li>
+                </ul>
+                <ul class="navbar-nav navbar-nav-right">
+                    <li class="nav-item nav-date dropdown">
+                        <a class="nav-link d-flex justify-content-center align-items-center" href="javascript:;">
+                            <h6 class="date mb-0">Bugün : @DateTime.Now.ToString("dd MMM", new System.Globalization.CultureInfo("tr-TR"))</h6>
+                            <i class="typcn typcn-calendar"></i>
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link count-indicator dropdown-toggle d-flex justify-content-center align-items-center" id="messageDropdown" href="#" data-toggle="dropdown">
+                            <i class="typcn typcn-cog-outline mx-0"></i>
+                            <span class="count"></span>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-right navbar-dropdown preview-list" aria-labelledby="messageDropdown">
+                            <p class="mb-0 font-weight-normal float-left dropdown-header">Mesajlar</p>
+                            <a class="dropdown-item preview-item">
+                                <div class="preview-item-content flex-grow">
+                                    <h6 class="preview-subject ellipsis font-weight-normal">Yeni sipariş alındı</h6>
+                                    <p class="font-weight-light small-text text-muted mb-0">Az önce</p>
+                                </div>
+                            </a>
+                            <a class="dropdown-item preview-item">
+                                <div class="preview-item-content flex-grow">
+                                    <h6 class="preview-subject ellipsis font-weight-normal">Stok uyarısı</h6>
+                                    <p class="font-weight-light small-text text-muted mb-0">1 saat önce</p>
+                                </div>
+                            </a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown mr-0">
+                        <a class="nav-link count-indicator dropdown-toggle d-flex align-items-center justify-content-center" id="notificationDropdown" href="#" data-toggle="dropdown">
+                            <i class="typcn typcn-bell mx-0"></i>
+                            <span class="count"></span>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-right navbar-dropdown preview-list" aria-labelledby="notificationDropdown">
+                            <p class="mb-0 font-weight-normal float-left dropdown-header">Bildirimler</p>
+                            <a class="dropdown-item preview-item">
+                                <div class="preview-thumbnail">
+                                    <div class="preview-icon bg-success">
+                                        <i class="typcn typcn-info mx-0"></i>
+                                    </div>
+                                </div>
+                                <div class="preview-item-content">
+                                    <h6 class="preview-subject font-weight-normal">Yeni abone kaydı</h6>
+                                    <p class="font-weight-light small-text mb-0 text-muted">Az önce</p>
+                                </div>
+                            </a>
+                            <a class="dropdown-item preview-item">
+                                <div class="preview-thumbnail">
+                                    <div class="preview-icon bg-warning">
+                                        <i class="typcn typcn-cog-outline mx-0"></i>
+                                    </div>
+                                </div>
+                                <div class="preview-item-content">
+                                    <h6 class="preview-subject font-weight-normal">Sipariş durumu güncellendi</h6>
+                                    <p class="font-weight-light small-text mb-0 text-muted">5 dakika önce</p>
+                                </div>
+                            </a>
+                            <a class="dropdown-item preview-item">
+                                <div class="preview-thumbnail">
+                                    <div class="preview-icon bg-info">
+                                        <i class="typcn typcn-user mx-0"></i>
+                                    </div>
+                                </div>
+                                <div class="preview-item-content">
+                                    <h6 class="preview-subject font-weight-normal">Yeni yorum eklendi</h6>
+                                    <p class="font-weight-light small-text mb-0 text-muted">2 saat önce</p>
+                                </div>
+                            </a>
+                        </div>
+                    </li>
+                </ul>
+                <button class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button" data-toggle="offcanvas">
+                    <span class="typcn typcn-th-menu"></span>
+                </button>
+            </div>
+        </nav>
+        <!-- partial -->
+        <nav class="navbar-breadcrumb col-xl-12 col-12 d-flex flex-row p-0">
+            <div class="navbar-links-wrapper d-flex align-items-stretch">
+                <div class="nav-link">
+                    <a href="javascript:;"><i class="typcn typcn-calendar-outline"></i></a>
+                </div>
+                <div class="nav-link">
+                    <a href="javascript:;"><i class="typcn typcn-mail"></i></a>
+                </div>
+                <div class="nav-link">
+                    <a href="javascript:;"><i class="typcn typcn-folder"></i></a>
+                </div>
+                <div class="nav-link">
+                    <a href="javascript:;"><i class="typcn typcn-document-text"></i></a>
+                </div>
+            </div>
+            <div class="navbar-menu-wrapper d-flex align-items-center justify-content-end">
+                <ul class="navbar-nav mr-lg-2">
+                    <li class="nav-item ml-0">
+                        <h4 class="mb-0">Kontrol Paneli</h4>
+                    </li>
+                    <li class="nav-item">
+                        <div class="d-flex align-items-baseline">
+                            <p class="mb-0">Ana Sayfa</p>
+                            <i class="typcn typcn-chevron-right"></i>
+                            <p class="mb-0">Yönetim Paneli</p>
+                        </div>
+                    </li>
+                </ul>
+                <ul class="navbar-nav navbar-nav-right">
+                    <li class="nav-item nav-search d-none d-md-block mr-0">
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="Search..." aria-label="search" aria-describedby="search">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" id="search">
+                                    <i class="typcn typcn-zoom"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+        <div class="container-fluid page-body-wrapper">
+            <!-- partial:partials/_sidebar.html -->
+            @await Component.InvokeAsync("_AdminSidebarComponentPartial")
+
+         
+            <!-- partial -->
+            <div class="main-panel">
+                <div class="content-wrapper">
+                    @RenderBody()
+                </div>
+                <!-- content-wrapper ends -->
+                <!-- partial:partials/_footer.html -->
+                <footer class="footer">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="d-sm-flex justify-content-center justify-content-sm-between">
+                                <span class="text-muted text-center text-sm-left d-block d-sm-inline-block">© @DateTime.Now.Year SofraSepeti. Tüm hakları saklıdır.</span>
+                                <span class="float-none float-sm-right d-block mt-1 mt-sm-0 text-center text-muted">SofraSepeti Yönetim Paneli</span>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+                <!-- partial -->
+            </div>
+            <!-- main-panel ends -->
+        </div>
+        <!-- page-body-wrapper ends -->
+    </div>
+    <!-- container-scroller -->
+    <!-- base:js -->
+    <script src="/admintemplate/vendors/js/vendor.bundle.base.js"></script>
+    <!-- endinject -->
+    <!-- Plugin js for this page-->
+    <!-- Chart.min.js kaldırıldı, head'e taşındı (v3 CDN) -->
+    <!-- End plugin js for this page-->
+    <!-- inject:js -->
+    <script src="/admintemplate/js/off-canvas.js"></script>
+    <script src="/admintemplate/js/hoverable-collapse.js"></script>
+    <script src="/admintemplate/js/template.js"></script>
+    <script src="/admintemplate/js/settings.js"></script>
+    <script src="/admintemplate/js/todolist.js"></script>
+    <!-- endinject -->
+    <!-- Custom js for this page-->
+    <script src="/admintemplate/js/dashboard.js"></script>
+    <!-- End custom js for this page-->
+</body>
+
+</html>
+

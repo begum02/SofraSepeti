@@ -1,0 +1,11 @@
+@model List<FooderaProject.Dtos.FeatureDto.ResultFeatureDto>
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Karşılama Alanı";
+}
+
+<div class="row">
+    @await Component.InvokeAsync("_AdminFeatureListComponentPartial")
+    @await Component.InvokeAsync("_AdminFeatureFormComponentPartial")
+</div>

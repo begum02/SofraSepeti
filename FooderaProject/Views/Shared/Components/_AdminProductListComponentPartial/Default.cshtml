@@ -1,0 +1,200 @@
+﻿@* @model List<FooderaProject.Dtos.ProductDto.ResultProductDto>
+
+<div class="col-12 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">Ürün Listesi</h4>
+            <p class="card-description">
+                Mevcut ürünler
+            </p>
+
+            @if (Model != null && Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Görsel</th>
+                                <th>Ürün Adı</th>
+                                <th>Fiyat</th>
+                                <th>Süre</th>
+                                <th>İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <img src="@item.ImageUrl" alt="@item.ProductName" 
+                                             class="img-thumbnail" style="width: 60px; height: 60px; object-fit: cover;" />
+                                    </td>
+                                    <td>
+                                        <strong>@item.ProductName</strong>
+                                        <br />
+                                        <small class="text-muted">
+                                            @if (item.Description.Length > 40)
+                                            {
+                                                @item.Description.Substring(0, 40)<text>...</text>
+                                            }
+                                            else
+                                            {
+                                                @item.Description
+                                            }
+                                        </small>
+                                    </td>
+                                    <td>
+                                        <span class="badge badge-success">@item.Price ₺</span>
+                                        @if (item.OldPrice > 0 && item.OldPrice > item.Price)
+                                        {
+                                            <br />
+                                            <small class="text-muted"><s>@item.OldPrice ₺</s></small>
+                                        }
+                                    </td>
+                                    <td>
+                                        <span class="badge badge-info">@item.totalTime dk</span>
+                                    </td>
+                                    <td>
+                                        <button type="button" class="btn btn-warning btn-sm" title="Düzenle"
+                                                onclick="editProduct('@item.ProductId', '@Html.Raw(item.ProductName?.Replace("'", "\\'"))', @item.Price, @item.OldPrice, @item.totalTime, '@Html.Raw(item.ImageUrl?.Replace("'", "\\'"))', '@Html.Raw(item.Description?.Replace("'", "\\'"))', @item.IsActive.ToString().ToLower())">
+                                            <i class="typcn typcn-edit"></i>
+                                        </button>
+                                        <a asp-controller="Product" asp-action="Delete" asp-route-id="@item.ProductId"
+                                           onclick="return confirm('Bu ürünü silmek istediğinizden emin misiniz?')"
+                                           class="btn btn-danger btn-sm" title="Sil">
+                                            <i class="typcn typcn-delete"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-3">
+                    <span class="badge badge-primary">Toplam: @Model.Count ürün</span>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-info d-flex align-items-center">
+                    <i class="typcn typcn-info-large me-2" style="font-size: 24px;"></i>
+                    <div>
+                        <strong>Henüz ürün bulunmuyor.</strong>
+                        <p class="mb-0">Sağdaki formu kullanarak yeni ürün ekleyebilirsiniz.</p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div> *@
+
+@model List<FooderaProject.Dtos.ProductDto.ResultProductDto>
+
+<div class="col-12 grid-margin stretch-card">
+    <div class="card">
+
+        <div class="card-header d-flex align-items-center justify-content-between">
+            <div>
+                <h4 class="card-title mb-1">Ürün Listesi</h4>
+                <p class="card-description mb-0">Mevcut ürünler</p>
+            </div>
+            @if (Model == null || !Model.Any())
+            {
+                <span class="badge badge-secondary">Kayıt Yok</span>
+            }
+        </div>
+
+        <div class="card-body">
+            @if (Model != null && Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Görsel</th>
+                                <th>Ürün Adı</th>
+                                <th>Fiyat</th>
+                                <th>Süre</th>
+                                <th>İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="align-middle">
+                                        <div class="position-relative d-inline-block">
+                                            <img src="@item.ImageUrl" alt="@item.ProductName"
+                                                 class="img-thumbnail rounded"
+                                                 style="width:70px; height:56px; object-fit:cover;" />
+                                            <span class="badge badge-dark"
+                                                  style="position:absolute; bottom:4px; left:4px; font-size:9px; letter-spacing:.6px;">
+                                                GÖRSEL
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td class="align-middle">
+                                        <span class="font-weight-bold text-primary" style="font-size:0.95rem;">@item.ProductName</span>
+                                        <div class="text-muted" style="font-size:0.8rem; margin-top:2px;">
+                                            @if (item.Description.Length > 40)
+                                            {
+                                                @item.Description.Substring(0, 40)<text>...</text>
+                                            }
+                                            else
+                                            {
+                                                @item.Description
+                                            }
+                                        </div>
+                                    </td>
+                                    <td class="align-middle">
+                                        <span class="badge badge-success">@item.Price ₺</span>
+                                        @if (item.OldPrice > 0 && item.OldPrice > item.Price)
+                                        {
+                                            <div class="text-muted" style="font-size:0.78rem; text-decoration:line-through; margin-top:2px;">@item.OldPrice ₺</div>
+                                        }
+                                    </td>
+                                    <td class="align-middle">
+                                        <span class="badge badge-info">@item.totalTime dk</span>
+                                    </td>
+                                    <td class="align-middle">
+                                        <div class="d-flex" style="gap:6px;">
+                                            <button type="button"
+                                                    class="btn btn-warning btn-sm d-flex align-items-center" style="gap:5px;"
+                                                    onclick="editProduct('@item.ProductId', '@Html.Raw(item.ProductName?.Replace("'", "\\'"))', @item.Price, @item.OldPrice, @item.totalTime, '@Html.Raw(item.ImageUrl?.Replace("'", "\\'"))', '@Html.Raw(item.Description?.Replace("'", "\\'"))', @item.IsActive.ToString().ToLower())">
+                                                <i class="typcn typcn-edit"></i> Düzenle
+                                            </button>
+                                            <a asp-controller="Product" asp-action="Delete" asp-route-id="@item.ProductId"
+                                               onclick="return confirm('Bu ürünü silmek istediğinizden emin misiniz?')"
+                                               class="btn btn-danger btn-sm d-flex align-items-center" style="gap:5px;">
+                                                <i class="typcn typcn-delete"></i> Sil
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <hr class="mt-4 mb-3" />
+
+                <small class="text-muted">
+                    <i class="typcn typcn-info-outline mr-1"></i>
+                    @Model.Count ürün listeleniyor
+                </small>
+            }
+            else
+            {
+                <div class="text-center py-5">
+                    <i class="typcn typcn-document-add text-muted" style="font-size:56px; display:block; margin-bottom:16px;"></i>
+                    <h5 class="font-weight-semibold text-dark mb-2">Henüz kayıt bulunmuyor</h5>
+                    <p class="text-muted mb-0" style="font-size:13px;">
+                        Sağdaki formu kullanarak yeni bir ürün ekleyebilirsiniz.
+                    </p>
+                </div>
+            }
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,28 @@
+﻿@model List<FooderaProject.Dtos.SocialMediaDto.ResultSocialMediaDto>
+
+<footer class="footer2" id="footer2">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12 footerP text-center">
+                <a href="#">Kayıt Ol</a>
+                <a href="#">Forum</a>
+                <a href="#">İş Ortaklığı</a>
+                <a href="#">Sık Sorulan Sorular</a>
+            </div>
+            <div class="footer-social space30 text-center">
+                @foreach (var item in Model)
+                {
+                    <a href="@item.Url" class="fa @item.Icon" target="_blank"></a>
+                }
+            </div>
+        </div>
+    </div>
+</footer>
+
+<div class="footer-copy">
+    <div class="container">
+        © 2026. SofraSepeti. Tüm hakları saklıdır.
+    </div>
+</div>
+
+

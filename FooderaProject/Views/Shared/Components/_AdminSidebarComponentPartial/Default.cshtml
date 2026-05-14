@@ -1,0 +1,47 @@
+﻿<nav class="sidebar sidebar-offcanvas" id="sidebar">
+    <ul class="nav">
+        <li class="nav-item active">
+            <a class="nav-link" asp-controller="Dashboard" asp-action="Index">
+                <i class="typcn typcn-device-desktop menu-icon"></i>
+                <span class="menu-title">Kontrol Paneli</span>
+                <div class="badge badge-danger">new</div>
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" data-toggle="collapse" href="#icerik" aria-expanded="false" aria-controls="icerik">
+                <i class="typcn typcn-document-text menu-icon"></i>
+                <span class="menu-title">İçerik Yönetimi</span>
+                <i class="typcn typcn-chevron-right menu-arrow"></i>
+            </a>
+            <div class="collapse" id="icerik">
+                <ul class="nav flex-column sub-menu">
+                    <li class="nav-item"><a class="nav-link" asp-controller="Feature" asp-action="Index">Karşılama Alanı</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="AboutSection1" asp-action="Index">Hakkımızda 1</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="AboutSection2" asp-action="Index">Hakkımızda 2</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="StoryVideo" asp-action="Index">Hikaye Video</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Product" asp-action="Index">Ürünler</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Testimonial" asp-action="Index">Referanslar</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="SSS" asp-action="Index">Sık Sorulan Sorular</a></li>
+                </ul>
+            </div>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" data-toggle="collapse" href="#islemler" aria-expanded="false" aria-controls="islemler">
+                <i class="typcn typcn-clipboard menu-icon"></i>
+                <span class="menu-title">İşlemler</span>
+                <i class="typcn typcn-chevron-right menu-arrow"></i>
+            </a>
+            <div class="collapse" id="islemler">
+                <ul class="nav flex-column sub-menu">
+                    <li class="nav-item"><a class="nav-link" asp-controller="Order" asp-action="Index">Siparişler</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Subscribe" asp-action="Index">Aboneler</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="SocialMedia" asp-action="Index">Sosyal Medya</a></li>
+                </ul>
+            </div>
+        </li>
+
+
+    </ul>
+</nav>  

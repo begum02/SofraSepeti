@@ -1,0 +1,93 @@
+@model List<FooderaProject.Dtos.SocialMediaDto.ResultSocialMediaDto>
+
+<div class="col-12 grid-margin stretch-card">
+    <div class="card">
+
+        <div class="card-header d-flex align-items-center justify-content-between">
+            <div>
+                <h4 class="card-title mb-1">Sosyal Medya Listesi</h4>
+                <p class="card-description mb-0">Mevcut sosyal medya linkleri</p>
+            </div>
+            @if (Model == null || !Model.Any())
+            {
+                <span class="badge badge-secondary">Kayıt Yok</span>
+            }
+        </div>
+
+        <div class="card-body">
+            @if (Model != null && Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Platform</th>
+                                <th>İkon</th>
+                                <th>URL</th>
+                                <th>İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="align-middle">
+                                        <span class="font-weight-bold text-primary">@item.Platform</span>
+                                    </td>
+                                    <td class="align-middle">
+                                        <i class="@item.Icon" style="font-size:20px;"></i>
+                                        <small class="text-muted ms-1">@item.Icon</small>
+                                    </td>
+                                    <td class="align-middle">
+                                        <a href="@item.Url" target="_blank" class="text-primary" style="font-size:13.5px;">
+                                            @if (!string.IsNullOrEmpty(item.Url) && item.Url.Length > 40)
+                                            {
+                                                @item.Url.Substring(0, 40)<text>...</text>
+                                            }
+                                            else
+                                            {
+                                                @item.Url
+                                            }
+                                        </a>
+                                    </td>
+                                    <td class="align-middle">
+                                        <div class="d-flex" style="gap:6px;">
+                                            <button type="button"
+                                                    class="btn btn-warning btn-sm d-flex align-items-center" style="gap:5px;"
+                                                    onclick="editSocialMedia('@item.SocialMediaId', '@Html.Raw(item.Platform?.Replace("'", "\\'"))', '@Html.Raw(item.Icon?.Replace("'", "\\'"))', '@Html.Raw(item.Url?.Replace("'", "\\'"))')">
+                                                <i class="typcn typcn-edit"></i> Düzenle
+                                            </button>
+                                            <a asp-controller="SocialMedia" asp-action="Delete" asp-route-id="@item.SocialMediaId"
+                                               onclick="return confirm('Bu sosyal medya linkini silmek istediğinizden emin misiniz?')"
+                                               class="btn btn-danger btn-sm d-flex align-items-center" style="gap:5px;">
+                                                <i class="typcn typcn-delete"></i> Sil
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <hr class="mt-4 mb-3" />
+
+                <small class="text-muted">
+                    <i class="typcn typcn-info-outline mr-1"></i>
+                    @Model.Count platform listeleniyor
+                </small>
+            }
+            else
+            {
+                <div class="text-center py-5">
+                    <i class="typcn typcn-document-add text-muted" style="font-size:56px; display:block; margin-bottom:16px;"></i>
+                    <h5 class="font-weight-semibold text-dark mb-2">Henüz kayıt bulunmuyor</h5>
+                    <p class="text-muted mb-0" style="font-size:13px;">
+                        Sağdaki formu kullanarak yeni bir kayıt ekleyebilirsiniz.
+                    </p>
+                </div>
+            }
+        </div>
+
+    </div>
+</div>

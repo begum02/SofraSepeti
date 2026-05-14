@@ -1,0 +1,77 @@
+@model FooderaProject.Dtos.SSSDto.CreateSSSDto
+
+<div class="col-12 grid-margin stretch-card">
+    <div class="card">
+
+        <div class="card-header d-flex align-items-center justify-content-between">
+            <div>
+                <h4 class="card-title mb-1" id="sssFormTitle">Yeni SSS Ekle</h4>
+                <p class="card-description mb-0">Sık sorulan soru bilgilerini girin</p>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <form id="sssForm" asp-controller="SSS" asp-action="Create" method="post" class="forms-sample">
+                <input type="hidden" id="FaqId" name="FaqId" value="" />
+
+                <div class="form-group">
+                    <label asp-for="Question">Soru</label>
+                    <input asp-for="Question" type="text" class="form-control" placeholder="Soruyu giriniz">
+                    <span asp-validation-for="Question" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Answer">Cevap</label>
+                    <textarea asp-for="Answer" class="form-control" rows="5" placeholder="Cevabı giriniz"></textarea>
+                    <span asp-validation-for="Answer" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="DisplayOrder">Sıralama</label>
+                    <input asp-for="DisplayOrder" type="number" min="1" class="form-control" placeholder="1">
+                    <span asp-validation-for="DisplayOrder" class="text-danger"></span>
+                    <small class="form-text text-muted">Küçük sayı önce gösterilir</small>
+                </div>
+
+                <div class="d-flex" style="gap:8px;">
+                    <button type="submit" id="sssSubmitBtn" class="btn btn-primary d-flex align-items-center" style="gap:5px;">
+                        <i class="typcn typcn-tick"></i> <span id="sssSubmitText">Kaydet</span>
+                    </button>
+                    <button type="button" id="sssCancelBtn" class="btn btn-light d-flex align-items-center" style="gap:5px; display:none !important;" onclick="resetSSSForm()">
+                        <i class="typcn typcn-times"></i> İptal
+                    </button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function editSSS(id, question, answer, displayOrder, isActive) {
+        document.getElementById('sssFormTitle').innerText = 'SSS Güncelle';
+        document.getElementById('sssForm').action = '/SSS/Update';
+
+        document.getElementById('FaqId').value = id;
+        document.getElementById('Question').value = question;
+        document.getElementById('Answer').value = answer;
+        document.getElementById('DisplayOrder').value = displayOrder;
+
+        document.getElementById('sssSubmitText').innerText = 'Güncelle';
+        document.getElementById('sssSubmitBtn').className = 'btn btn-success d-flex align-items-center';
+        document.getElementById('sssCancelBtn').style.display = 'inline-flex';
+
+        document.getElementById('sssForm').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetSSSForm() {
+        document.getElementById('sssFormTitle').innerText = 'Yeni SSS Ekle';
+        document.getElementById('sssForm').action = '/SSS/Create';
+        document.getElementById('sssForm').reset();
+        document.getElementById('FaqId').value = '';
+
+        document.getElementById('sssSubmitText').innerText = 'Kaydet';
+        document.getElementById('sssSubmitBtn').className = 'btn btn-primary d-flex align-items-center';
+        document.getElementById('sssCancelBtn').style.display = 'none';
+    }
+</script>

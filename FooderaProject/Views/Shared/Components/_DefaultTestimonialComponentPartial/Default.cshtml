@@ -1,0 +1,68 @@
+﻿@* @model List<FooderaProject.Dtos.TestimonialDto.ResultTestimonialDto>
+
+<div id="reviews" class="testimonials-color">
+    <div class="container">
+        <div class="about-inline text-center">
+            <h3>Testimonials </h3>
+        </div>
+        <div class="row">
+            <div class="col-md-12 text-center">
+                @if (Model != null && Model.Any())
+                {
+                    <div class="quote2 slick-initialized slick-slider" role="toolbar">
+                        <div aria-live="polite" class="slick-list draggable">
+                            <div class="slick-track" role="listbox">
+                                @foreach (var testimonial in Model)
+                                {
+                                    <div class="slick-slide" data-slick-index="@Model.IndexOf(testimonial)" aria-hidden="false" role="option">
+                                        <img src="@testimonial.ImageUrl" alt="@testimonial.FullName">
+                                        <p>"@testimonial.Comment"</p>
+                                        <span class="author">@testimonial.FullName - @testimonial.Title</span>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-warning">
+                        <h4>Henüz müşteri yorumu eklenmedi</h4>
+                        <p>Lütfen yönetim panelinden yorum ekleyin.</p>
+                    </div>
+                }
+            </div>
+        </div>
+        <div class="space100"></div>
+    </div>
+</div>
+
+ *@
+
+@model List<FooderaProject.Dtos.TestimonialDto.ResultTestimonialDto>
+
+<div id="reviews" class="testimonials-color">
+    <div class="container">
+        <div class="about-inline text-center">
+            <h3 style="padding:20px">Referanslar</h3>
+        </div>
+        <div class="row">
+            <div class="col-md-12 text-center">
+                <div class="quote2" style="margin-bottom:-100px;">
+                    @if (Model != null && Model.Any())
+                    {
+                        @foreach (var item in Model.Where(x => x.IsActive).OrderBy(x => x.DisplayOrder))
+                        {
+                            <div>
+                                <img src="@item.ImageUrl" alt="@item.FullName" />
+                                <p>"@item.Comment"</p>
+                                <span class="author">@item.FullName - @item.Title</span>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="space100"></div>
+    </div>
+</div>

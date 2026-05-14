@@ -1,0 +1,11 @@
+@model FooderaProject.Dtos.StoryVideoDto.ResultStoryVideoDto
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Hikaye Video";
+}
+
+<div class="row">
+    @await Component.InvokeAsync("_AdminStoryVideoListComponentPartial")
+    @await Component.InvokeAsync("_AdminStoryVideoFormComponentPartial")
+</div>

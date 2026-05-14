@@ -1,0 +1,15 @@
+﻿@model List<FooderaProject.Dtos.ProductDto.ResultProductDto>
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Ürünler";
+}
+
+<div class="row">
+
+        @await Component.InvokeAsync("_AdminProductListComponentPartial")
+    
+
+        @await Component.InvokeAsync("_AdminProductFormComponentPartial")
+
+</div>

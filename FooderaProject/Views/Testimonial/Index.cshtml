@@ -1,0 +1,9 @@
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Referanslar";
+}
+
+<div class="row">
+    @await Component.InvokeAsync("_AdminTestimonialListComponentPartial")
+    @await Component.InvokeAsync("_AdminTestimonialFormComponentPartial")
+</div>

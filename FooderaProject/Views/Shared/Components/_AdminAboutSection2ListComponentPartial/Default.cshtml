@@ -1,0 +1,115 @@
+
+
+@using FooderaProject.Dtos.AboutSection2Dto
+@model ResultAboutSection2Dto
+
+<div class="col-12 grid-margin stretch-card">
+    <div class="card">
+
+        <div class="card-header d-flex align-items-center justify-content-between">
+            <div>
+                <h4 class="card-title mb-1">Hakkımızda – Bölüm 2</h4>
+                <p class="card-description mb-0">Ana sayfa içerik önizlemesi</p>
+            </div>
+            @if (Model != null && !string.IsNullOrEmpty(Model.AboutSection2Id))
+            {
+                
+            }
+            else
+            {
+                <span class="badge badge-secondary">Kayıt Yok</span>
+            }
+        </div>
+
+        <div class="card-body">
+            @if (Model != null && !string.IsNullOrEmpty(Model.AboutSection2Id))
+            {
+                <!-- image + text row -->
+                <div class="row align-items-start">
+                    <div class="col-auto">
+                        <div class="position-relative d-inline-block">
+                            <img src="@Model.ImageUrl"
+                                 alt="@Model.Title"
+                                 class="img-thumbnail rounded"
+                                 style="width:200px; height:200px; object-fit:cover;" />
+                            <span class="badge badge-dark"
+                                  style="position:absolute; bottom:10px; left:10px; font-size:10px; letter-spacing:.6px;">
+                                GÖRSEL
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="col">
+                        <h4 class="font-weight-bold text-primary mb-1">@Model.Title</h4>
+                        <p class="text-muted mb-3" style="line-height:1.7; font-size:13.5px;">@Model.Description</p>
+
+                        @if (Model.AboutItems2 != null && Model.AboutItems2.Any())
+                        {
+                            <p class="text-uppercase text-muted mb-2"
+                               style="font-size:11px; font-weight:700; letter-spacing:1px;">
+                                Özellikler
+                            </p>
+                            <div class="list-group list-group-flush">
+                                @foreach (var item in Model.AboutItems2)
+                                {
+                                    <div class="list-group-item list-group-item-action border rounded mb-1 d-flex align-items-center"
+                                         style="gap:10px;">
+                                        <i class="typcn typcn-media-record text-warning" style="font-size:10px;"></i>
+                                        <span class="font-weight-medium" style="font-size:13px;">@item.Title</span>
+                                    </div>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <hr class="mt-4 mb-3" />
+
+                <!-- footer -->
+                <div class="d-flex align-items-center justify-content-between flex-wrap" style="gap:10px;">
+                    <small class="text-muted">
+                        <i class="typcn typcn-info-outline mr-1"></i>
+                        @(Model.AboutItems2?.Count ?? 0) özellik tanımlandı
+                    </small>
+                    <div class="d-flex" style="gap:8px;">
+                        <button type="button"
+                                class="btn btn-warning btn-sm d-flex align-items-center"
+                                style="gap:5px;"
+                                onclick="editAboutSection2(
+                                        '@Model.AboutSection2Id',
+                                        '@Html.Raw(Model.Title?.Replace("'", "\\'"))',
+                                        '@Html.Raw(Model.Description?.Replace("'", "\\'"))',
+                                        '@Html.Raw(Model.ImageUrl?.Replace("'", "\\'"))',
+                                        '@(Model.AboutItems2 != null && Model.AboutItems2.Count > 0 ? Model.AboutItems2[0].AboutItem2Id : "")',
+                                        '@Html.Raw(Model.AboutItems2 != null && Model.AboutItems2.Count > 0 ? Model.AboutItems2[0].Title?.Replace("'", "\\'") : "")',
+                                        '@(Model.AboutItems2 != null && Model.AboutItems2.Count > 1 ? Model.AboutItems2[1].AboutItem2Id : "")',
+                                        '@Html.Raw(Model.AboutItems2 != null && Model.AboutItems2.Count > 1 ? Model.AboutItems2[1].Title?.Replace("'", "\\'") : "")',
+                                        '@(Model.AboutItems2 != null && Model.AboutItems2.Count > 2 ? Model.AboutItems2[2].AboutItem2Id : "")',
+                                        '@Html.Raw(Model.AboutItems2 != null && Model.AboutItems2.Count > 2 ? Model.AboutItems2[2].Title?.Replace("'", "\\'") : "")')">
+                            <i class="typcn typcn-edit"></i> Düzenle
+                        </button>
+                        <a asp-controller="AboutSection2"
+                           asp-action="Delete"
+                           asp-route-id="@Model.AboutSection2Id"
+                           onclick="return confirm('Bu kaydı silmek istediğinizden emin misiniz?')"
+                           class="btn btn-danger btn-sm d-flex align-items-center"
+                           style="gap:5px;">
+                            <i class="typcn typcn-delete"></i> Sil
+                        </a>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5">
+                    <i class="typcn typcn-document-add text-muted" style="font-size:56px; display:block; margin-bottom:16px;"></i>
+                    <h5 class="font-weight-semibold text-dark mb-2">Henüz kayıt bulunmuyor</h5>
+                    <p class="text-muted mb-0" style="font-size:13px;">
+                        Sağdaki formu kullanarak yeni bir kayıt ekleyebilirsiniz.
+                    </p>
+                </div>
+            }
+        </div>
+
+    </div>
+</div>

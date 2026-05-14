@@ -1,0 +1,100 @@
+@model List<FooderaProject.Dtos.FeatureDto.ResultFeatureDto>
+
+<div class="col-12 grid-margin stretch-card">
+    <div class="card">
+
+        <div class="card-header d-flex align-items-center justify-content-between">
+            <div>
+                <h4 class="card-title mb-1">Karşılama Alanı Listesi</h4>
+                <p class="card-description mb-0">Mevcut özellikler</p>
+            </div>
+            @if (Model == null || !Model.Any())
+            {
+                <span class="badge badge-secondary">Kayıt Yok</span>
+            }
+        </div>
+
+        <div class="card-body">
+            @if (Model != null && Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Görsel</th>
+                                <th>Başlık</th>
+                                <th>Açıklama</th>
+                                <th>İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="align-middle">
+                                        <div class="position-relative d-inline-block">
+                                            <img src="@item.ImageUrl" alt="@item.Title"
+                                                 class="img-thumbnail rounded"
+                                                 style="width:110px; height:70px; object-fit:cover;" />
+                                            <span class="badge badge-dark"
+                                                  style="position:absolute; bottom:6px; left:6px; font-size:10px; letter-spacing:.6px;">
+                                                GÖRSEL
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td class="align-middle">
+                                        <span class="font-weight-bold text-primary">@item.Title</span>
+                                    </td>
+                                    <td class="align-middle">
+                                        <span class="text-muted" style="font-size:13.5px;">
+                                            @if (item.Description != null && item.Description.Length > 60)
+                                            {
+                                                @item.Description.Substring(0, 60)<text>...</text>
+                                            }
+                                            else
+                                            {
+                                                @item.Description
+                                            }
+                                        </span>
+                                    </td>
+                                    <td class="align-middle">
+                                        <div class="d-flex" style="gap:6px;">
+                                            <button type="button"
+                                                    class="btn btn-warning btn-sm d-flex align-items-center" style="gap:5px;"
+                                                    onclick="editFeature('@item.FeatureId', '@Html.Raw(item.Title?.Replace("'", "\\'"))', '@Html.Raw(item.ImageUrl?.Replace("'", "\\'"))', '@Html.Raw(item.Description?.Replace("'", "\\'"))')">
+                                                <i class="typcn typcn-edit"></i> Düzenle
+                                            </button>
+                                            <a asp-controller="Feature" asp-action="Delete" asp-route-id="@item.FeatureId"
+                                               onclick="return confirm('Bu kaydı silmek istediğinizden emin misiniz?')"
+                                               class="btn btn-danger btn-sm d-flex align-items-center" style="gap:5px;">
+                                                <i class="typcn typcn-delete"></i> Sil
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <hr class="mt-4 mb-3" />
+
+                <small class="text-muted">
+                    <i class="typcn typcn-info-outline mr-1"></i>
+                    @Model.Count kayıt listeleniyor
+                </small>
+            }
+            else
+            {
+                <div class="text-center py-5">
+                    <i class="typcn typcn-document-add text-muted" style="font-size:56px; display:block; margin-bottom:16px;"></i>
+                    <h5 class="font-weight-semibold text-dark mb-2">Henüz kayıt bulunmuyor</h5>
+                    <p class="text-muted mb-0" style="font-size:13px;">
+                        Sağdaki formu kullanarak yeni bir kayıt ekleyebilirsiniz.
+                    </p>
+                </div>
+            }
+        </div>
+
+    </div>
+</div>

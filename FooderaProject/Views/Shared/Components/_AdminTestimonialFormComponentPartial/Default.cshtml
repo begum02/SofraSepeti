@@ -1,0 +1,92 @@
+@model FooderaProject.Dtos.TestimonialDto.CreateTestimonialDto
+
+<div class="col-12 grid-margin stretch-card">
+    <div class="card">
+
+        <div class="card-header d-flex align-items-center justify-content-between">
+            <div>
+                <h4 class="card-title mb-1" id="testimonialFormTitle">Yeni Referans Ekle</h4>
+                <p class="card-description mb-0">Müşteri yorumu bilgilerini girin</p>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <form id="testimonialForm" asp-controller="Testimonial" asp-action="Create" method="post" class="forms-sample">
+                <input type="hidden" id="TestimonialId" name="TestimonialId" value="" />
+
+                <div class="form-group">
+                    <label asp-for="FullName">Ad Soyad</label>
+                    <input asp-for="FullName" type="text" class="form-control" placeholder="Müşteri adı giriniz">
+                    <span asp-validation-for="FullName" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Title">Ünvan / Meslek</label>
+                    <input asp-for="Title" type="text" class="form-control" placeholder="Örn: Web Designer">
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Comment">Yorum</label>
+                    <textarea asp-for="Comment" class="form-control" rows="5" placeholder="Müşteri yorumunu giriniz"></textarea>
+                    <span asp-validation-for="Comment" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="ImageUrl">Görsel URL</label>
+                    <input asp-for="ImageUrl" type="text" class="form-control" placeholder="https://example.com/image.jpg">
+                    <span asp-validation-for="ImageUrl" class="text-danger"></span>
+                    <small class="form-text text-muted">Müşteri profil fotoğrafı URL'si</small>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="DisplayOrder">Sıralama</label>
+                    <input asp-for="DisplayOrder" type="number" min="1" class="form-control" placeholder="1">
+                    <span asp-validation-for="DisplayOrder" class="text-danger"></span>
+                    <small class="form-text text-muted">Küçük sayı önce gösterilir</small>
+                </div>
+
+                <div class="d-flex" style="gap:8px;">
+                    <button type="submit" id="testimonialSubmitBtn" class="btn btn-primary d-flex align-items-center" style="gap:5px;">
+                        <i class="typcn typcn-tick"></i> <span id="testimonialSubmitText">Kaydet</span>
+                    </button>
+                    <button type="button" id="testimonialCancelBtn" class="btn btn-light d-flex align-items-center" style="gap:5px; display:none !important;" onclick="resetTestimonialForm()">
+                        <i class="typcn typcn-times"></i> İptal
+                    </button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function editTestimonial(id, fullName, title, comment, imageUrl, displayOrder, isActive) {
+        document.getElementById('testimonialFormTitle').innerText = 'Referans Güncelle';
+        document.getElementById('testimonialForm').action = '/Testimonial/Update';
+
+        document.getElementById('TestimonialId').value = id;
+        document.getElementById('FullName').value = fullName;
+        document.getElementById('Title').value = title;
+        document.getElementById('Comment').value = comment;
+        document.getElementById('ImageUrl').value = imageUrl;
+        document.getElementById('DisplayOrder').value = displayOrder;
+
+        document.getElementById('testimonialSubmitText').innerText = 'Güncelle';
+        document.getElementById('testimonialSubmitBtn').className = 'btn btn-success d-flex align-items-center';
+        document.getElementById('testimonialCancelBtn').style.display = 'inline-flex';
+
+        document.getElementById('testimonialForm').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetTestimonialForm() {
+        document.getElementById('testimonialFormTitle').innerText = 'Yeni Referans Ekle';
+        document.getElementById('testimonialForm').action = '/Testimonial/Create';
+        document.getElementById('testimonialForm').reset();
+        document.getElementById('TestimonialId').value = '';
+
+        document.getElementById('testimonialSubmitText').innerText = 'Kaydet';
+        document.getElementById('testimonialSubmitBtn').className = 'btn btn-primary d-flex align-items-center';
+        document.getElementById('testimonialCancelBtn').style.display = 'none';
+    }
+</script>

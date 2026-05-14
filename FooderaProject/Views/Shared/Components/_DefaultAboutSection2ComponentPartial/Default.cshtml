@@ -1,0 +1,38 @@
+﻿@model FooderaProject.Dtos.AboutSection2Dto.ResultAboutSection2Dto
+    
+<div class="intro intro-about2">
+    <div class="container">
+        <div class="row center-content">
+            <div class="col-md-5">
+                <h3>@(Model?.Title ?? "We make everything by hand with the best possible ingredients.")</h3>
+                <p>@(Model?.Description ?? "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam et purus a odio finibus bibendum in sit amet leo. Mauris feugiat erat tellus.")</p>
+
+                @if (Model?.AboutItems2 != null && Model.AboutItems2.Any())
+                {
+                    <ul class="list">
+                        @foreach (var item in Model.AboutItems2.Where(x => x.IsActive).Take(3))
+                        {
+                            <li><i class="fa fa-check"></i> @item.Title</li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <ul class="list">
+                        <li><i class="fa fa-check"></i> Etiam sed dolor ac diam volutpat.</li>
+                        <li><i class="fa fa-check"></i> Erat volutpat aliquet imperdiet.</li>
+                        <li><i class="fa fa-check"></i> purus a odio finibus bibendum.</li>
+                    </ul>
+                }
+
+                <div class="space30"></div>
+                <a href="#explore" class="btn btn-lg btn-primary page-scroll">Daha Fazla <i class="icon-arrow-right"></i></a>
+            </div>
+            <div class="col-md-7">
+                <div class="about-image-box">
+                    <img src="@(Model?.ImageUrl ?? "images/features/2.png")" alt="@(Model?.Title ?? "About")" class="about-img">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

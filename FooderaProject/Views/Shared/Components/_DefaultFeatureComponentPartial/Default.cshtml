@@ -1,0 +1,31 @@
+﻿@model FooderaProject.Dtos.FeatureDto.ResultFeatureDto
+
+<div class="intro intro3"
+     style="background-image: url('@(Model?.ImageUrl ?? "/images/hero.jpg")');">
+
+    <div class="container">
+        <div class="row center-content">
+
+            <div class="col-md-5 col-sm-6">
+                <h3>@(Model?.Title ?? "Sofranıza Lezzet Geliyor")</h3>
+
+                <p>
+                    @(Model?.Description ?? "Sıcak, taze ve hızlı lezzetler SofraSepeti ile kapınızda.")
+                </p>
+
+                <div class="space30"></div>
+
+                <div class="dual-btn">
+                    <a href="#explore" class="btn btn-lg btn-primary page-scroll">
+                        Sipariş Ver <span class="fa fa-shopping-basket"></span>
+                    </a>
+
+                    <a href="#about" class="btn btn-lg btn-default btn-border page-scroll">
+                        Daha Fazla <i class="ilmosys-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
